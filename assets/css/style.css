@@ -1,0 +1,202 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  font-family: Vazirmatn;
+}
+.body {
+  background-color: #f00000;
+  text-align: center;
+  padding: 20px;
+  direction: rtl;
+}
+.container {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-rows: auto auto;
+}
+
+.profile-section {
+  background: #131212;
+  padding: 10px;
+  border-radius: 15px 15px 0 0;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-img {
+  background-color: rgb(250, 228, 228);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 10px auto;
+  object-fit: cover;
+}
+.profile-section .info {
+  width: 100%;
+  color: rgb(236, 231, 231);
+  text-align: right;
+}
+.username {
+  padding: 8px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.handle {
+  padding: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: -5px;
+  direction: ltr;
+}
+
+.todo-section {
+  background: #e7a4b1;
+  padding: 0 20px 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0);
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+}
+
+.clock-container {
+  margin: 20px auto;
+}
+.clock {
+  width: 100px;
+  height: 100px;
+  background: #fefefe;
+  border-radius: 50%;
+  box-shadow: 0 0 30px #1f1e1e;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  position: relative;
+  margin: 10px auto;
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom;
+  transform: translateX(-50%) rotate(0deg);
+}
+.hour-hand {
+  width: 4px;
+  height: 37px;
+  background: #3803fa;
+  animation: rotate-hands 43200s linear infinite;
+}
+.minute-hand {
+  width: 3px;
+  height: 45px;
+  background: #0be6e6;
+  animation: rotate-hands 3600s linear infinite;
+}
+
+.second-hand {
+  width: 2px;
+  height: 47px;
+  background: red;
+  animation: rotate-hands 60s linear infinite;
+}
+
+@keyframes rotate-hands {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+.task-container {
+  width: 100%;
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  display: grid;
+  margin-top: 10px;
+  grid-template-rows: auto auto;
+}
+.task-header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+.task-title {
+  font-weight: 500;
+  text-align: right;
+  margin: 0;
+}
+.add-btn {
+  background-color: #fff;
+  color: #1c1f1e;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #00846a;
+  border-radius: 50%;
+  display: grid;
+  cursor: pointer;
+  place-items: center;
+}
+.task-list {
+    display: flex;
+    flex-direction: column;
+  gap: 10px;
+  text-align: right;
+  height: 280px;
+  width: 100%;
+  overflow-y: auto;
+}
+.task {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+}
+.task .title {
+  width: 100%;
+  text-align: right;
+}
+.task .btn-remove {
+  color: #ff7b95;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.task input[type="checkbox"] {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #88b6ad;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+}
+
+.task input[type="checkbox"]:checked {
+  background-color: #00846a;
+  border: 2px solid #00846a;
+}
+
+.todo-section input[type="text"] {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #00846a;
+  color: #000;
+  padding: 8px;
+  border-radius: 15px;
+  margin: 10px auto;
+}
